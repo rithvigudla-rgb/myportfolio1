@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE Student at MGIT | Portfolio</title>
+<meta name="description" content="Portfolio of a CSE student at MGIT.">
+<style>
+/* ===== COLOURS: edit these to restyle the site ===== */
+:root{--bg:#121433;--surface:#1b1e48;--text:#eef0ff;--muted:#bcc0e6;--accent:#aab2ff;--accent2:#6ee7d8;--line:#363a73;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f5f6ff;--surface:#fff;--text:#171938;--muted:#484c73;--accent:#3a3fc2;--accent2:#08766b;--line:#d3d6f2;color-scheme:light}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{background:var(--bg);color:var(--text);font:1.05rem/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:4px}
+.wrap{width:min(68rem,100% - 2.5rem);margin:auto}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.25rem;padding:.8rem 0}
+.brand{font-weight:800;margin-right:auto;text-decoration:none;color:var(--text)}
+#links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none}
+#links a{color:var(--muted);text-decoration:none;font-size:.95rem}
+#links a:hover{color:var(--text);text-decoration:underline}
+button{font:inherit;cursor:pointer;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:2rem;padding:.3rem .9rem}
+#menu{display:none}
+
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:3rem;align-items:center;padding:6rem 0;min-height:75vh}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:1.25rem}
+.hero p{color:var(--muted);font-size:1.2rem;max-width:34rem}
+.cta{display:inline-block;margin-top:2rem;background:var(--accent);color:var(--bg);padding:.75rem 1.5rem;border-radius:.5rem;font-weight:700;text-decoration:none;transition:transform .2s}
+.cta:hover{transform:translateY(-3px)}
+
+/* CSS-only artwork: three stacked engineering layers */
+.art{height:20rem;display:grid;place-items:center;perspective:50rem}
+.art span{grid-area:1/1;width:12rem;height:12rem;border:2px solid var(--accent);border-radius:1rem;transform:rotateX(60deg) rotateZ(45deg) translateZ(var(--z));transform-style:preserve-3d;background:linear-gradient(135deg,rgba(170,178,255,.25),rgba(110,231,216,.08));animation:float 6s ease-in-out infinite}
+.art span:nth-child(1){--z:-4rem}
+.art span:nth-child(2){--z:0rem;animation-delay:-1s}
+.art span:nth-child(3){--z:4rem;animation-delay:-2s;border-color:var(--accent2);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:2rem 2rem}
+@keyframes float{50%{translate:0 -.6rem}}
+
+section.block{padding:4rem 0;border-top:1px solid var(--line)}
+h2{font-size:2rem;letter-spacing:-.02em;margin-bottom:1.25rem}
+.block p{max-width:44rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:1rem;padding:1.5rem;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-within{transform:translateY(-5px);border-color:var(--accent)}
+.card h3{margin-bottom:.5rem}
+.tags{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.tags li{border:1px solid var(--line);background:var(--surface);border-radius:.5rem;padding:.35rem .8rem}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted)}
+
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:3.5rem 0;gap:1rem}
+ .art{height:16rem}
+ .js #menu{display:inline-block}
+ .js #links{display:none;width:100%;flex-direction:column}
+ .js #links.open{display:flex}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <nav class="wrap" aria-label="Main">
+  <a class="brand" href="#home">My Portfolio</a>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links">
+   <li><a href="#about">About</a></li>
+   <li><a href="#projects">Projects</a></li>
+  </ul>
+  <button id="theme">Light mode</button>
+ </nav>
+</header>
+
+<main class="wrap" id="main">
+ <section class="hero" id="home">
+  <div>
+   <h1 id="name">CSE student at MGIT</h1>
+   <p id="headline">Learning by building, one project at a time.</p>
+   <a class="cta" href="#projects">See my projects</a>
+  </div>
+  <div class="art" aria-hidden="true"><span></span><span></span><span></span></div>
+ </section>
+
+ <section class="block" id="about">
+  <h2>About me</h2>
+  <p id="aboutText">I am a Computer Science and Engineering student at MGIT. My projects include BreachRadar, VoiceShield AI and IncidentIQ.</p>
+ </section>
+
+ <section class="block" id="projects">
+  <h2>Projects</h2>
+  <div class="grid" id="projectList">
+   <article class="card">
+    <h3>BreachRadar</h3>
+   </article>
+   <article class="card">
+    <h3>VoiceShield AI</h3>
+   </article>
+   <article class="card">
+    <h3>IncidentIQ</h3>
+   </article>
+  </div>
+ </section>
+</main>
+
+<footer><div class="wrap" id="footer">CSE student at MGIT</div></footer>
+
+<script>
+/* ===== YOUR DETAILS: edit here. Empty items stay hidden. =====
+   Lists look like: ["First item", "Second item"]              */
+const me = {
+  name: "",
+  headline: "",
+  about: "",
+  education: ["Computer Science and Engineering, MGIT"],
+  skills: [],
+  languages: [],
+  tools: [],
+  learning: [],
+  interests: [],
+  achievements: [],
+  certifications: [],
+  activities: [],
+  goal: "",
+  projects: [],    // extra projects: { name: "", description: "", link: "" }
+  links: []        // { label: "GitHub", url: "https://..." }  email: "mailto:..."
+};
+
+const $ = id => document.getElementById(id);
+const make = (tag, text, cls) => {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+};
+document.documentElement.classList.add("js");
+
+if (me.name) {
+  $("name").textContent = me.name;
+  document.querySelector(".brand").textContent = me.name;
+  document.title = me.name + " | Portfolio";
+  $("footer").textContent = me.name;
+}
+if (me.headline) $("headline").textContent = me.headline;
+if (me.about) $("aboutText").textContent = me.about;
+
+me.projects.forEach(p => {
+  const card = make("article", "", "card");
+  card.append(make("h3", p.name), make("p", p.description));
+  if (p.link) {
+    const a = make("a", "View " + p.name + " on GitHub");
+    a.href = p.link;
+    card.append(a);
+  }
+  $("projectList").append(card);
+});
+
+function addSection(id, title, content) {
+  const s = make("section", "", "block");
+  s.id = id;
+  s.append(make("h2", title), content);
+  $("main").append(s);
+  const li = make("li"), a = make("a", title);
+  a.href = "#" + id;
+  li.append(a);
+  $("links").append(li);
+}
+[["education","Education"],["skills","Technical skills"],["languages","Programming languages"],
+ ["tools","Tools and technologies"],["learning","Currently learning"],["interests","Areas of interest"],
+ ["achievements","Achievements"],["certifications","Certifications"],["activities","Activities"]]
+.forEach(([key, title]) => {
+  if (!me[key].length) return;
+  const ul = make("ul", "", "tags");
+  me[key].forEach(item => ul.append(make("li", item)));
+  addSection(key, title, ul);
+});
+if (me.goal) addSection("goal", "Career goal", make("p", me.goal));
+if (me.links.length) {
+  const ul = make("ul", "", "tags");
+  me.links.forEach(l => {
+    const li = make("li"), a = make("a", l.label);
+    a.href = l.url;
+    li.append(a);
+    ul.append(li);
+  });
+  addSection("contact", "Contact", ul);
+}
+
+$("menu").onclick = () => $("menu").setAttribute("aria-expanded", $("links").classList.toggle("open"));
+$("links").onclick = e => {
+  if (e.target.tagName === "A") {
+    $("links").classList.remove("open");
+    $("menu").setAttribute("aria-expanded", "false");
+  }
+};
+
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("theme").textContent = t === "dark" ? "Light mode" : "Dark mode";
+  try { localStorage.setItem("theme", t); } catch (e) {}
+}
+let saved = "dark";
+try { saved = localStorage.getItem("theme") || "dark"; } catch (e) {}
+setTheme(saved);
+$("theme").onclick = () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+</script>
+</body>
+</html>
